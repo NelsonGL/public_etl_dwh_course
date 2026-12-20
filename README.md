@@ -47,7 +47,7 @@ Star schema: `FactSales` (one row per order) with `DimDate` (order date and ship
 
 1. Fork or download it.
 2. Follow the steps below in order.
-3. Files with `TODO` comments are yours to complete: the worked examples are written for you, the guided parts are done together in class, the homework is done alone.
+3. Every SQL file under `sql/` is a `TODO`: it says what to build and what result to expect, and you write the code. Some parts are done together in class, the others are homework.
 4. After each step, compare your results with the expected values in the docs and in `sql/05_tests/01_validation.sql`.
 
 ## Steps
@@ -64,7 +64,7 @@ Star schema: `FactSales` (one row per order) with `DimDate` (order date and ship
 | 8 | [Incremental load](docs/08_incremental.md) | `05_tests` | — |
 | 9 | [Automate end to end](docs/09_automation.md) | `notebooks/nb_ingest.py` | SQL Server Agent job |
 
-Run `sql/05_tests/01_validation.sql` after Steps 5 and 8: every count has its expected value next to it.
+`sql/05_tests/01_validation.sql` lists the expected value of every check after Steps 5 and 8: write the queries and compare.
 
 ## Fabric Warehouse vs SQL Server
 

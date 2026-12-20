@@ -29,7 +29,7 @@ bronze.usp_Load_Sales     ┘    silver.usp_Load_Customers ├──▶ gold.usp
 
 1. **Validate** → **Run**.
 2. The **Output** tab shows each activity; the **Monitor** hub keeps the history.
-3. Run `sql/05_tests/01_validation.sql`.
+3. Run your validation queries (`sql/05_tests/01_validation.sql`).
 
 ## 6.4 Schedule
 

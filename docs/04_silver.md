@@ -20,7 +20,7 @@ Silver = the ODS layer of the SSIS edition.
 
 ## 4.1 Tables and procedures
 
-Run `01_silver_tables.sql`. Then complete the TODOs in `02_silver_procedures.sql` (Employees and Customers in class, Sales as homework), run it, then:
+Write `01_silver_tables.sql` and `02_silver_procedures.sql` (Employees and Customers in class, Sales as homework), run them, then:
 
 ```sql
 EXEC silver.usp_Load_Employees;

@@ -15,7 +15,7 @@ Run `pl_Load_All` (or `EXEC audit.usp_Load_All;`).
 
 ## 8.3 Validate
 
-Run `sql/05_tests/01_validation.sql` and compare with the "AfterIncremental" column:
+Run your validation queries (`sql/05_tests/01_validation.sql`) and compare with the "After Step 8" column:
 
 | Check | Expected |
 |---|---|

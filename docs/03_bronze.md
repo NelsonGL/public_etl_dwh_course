@@ -19,11 +19,11 @@ Every Bronze column is `VARCHAR(255)`: nothing must fail at this stage. Dates, a
 
 ## 3.1 Tables
 
-Run `01_bronze_tables.sql` in `wh_course`.
+Write `01_bronze_tables.sql` and run it in `wh_course`.
 
 ## 3.2 Procedures
 
-Open `02_bronze_procedures.sql`. `bronze.usp_Load_Employees` is the worked example; complete the TODOs of Geography (guided) and Sales (homework), run the file, then:
+Write `02_bronze_procedures.sql` (Employees and Geography in class, Sales as homework), run it, then:
 
 ```sql
 EXEC bronze.usp_Load_Employees;

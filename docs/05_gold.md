@@ -22,7 +22,7 @@ DimEmployee ── FactSales ── DimCustomer
 
 ## 5.1 Tables
 
-Run `01_gold_tables.sql`. It also inserts the `-1` rows.
+Write `01_gold_tables.sql`, including the `-1` rows, and run it.
 
 ```sql
 SELECT * FROM gold.DimEmployee;   -- 1 row: EmployeeKey -1
@@ -31,7 +31,7 @@ SELECT * FROM gold.DimCustomer;   -- 1 row: CustomerKey -1
 
 ## 5.2 Procedures
 
-Complete the TODOs in `02_gold_procedures.sql` (`gold.usp_Load_DimDate` is given), run it, then in this order:
+Write `02_gold_procedures.sql`, run it, then in this order:
 
 ```sql
 EXEC gold.usp_Load_DimDate;            -- 2018-01-01 .. 2025-12-31 + -1
@@ -71,7 +71,7 @@ Exercise: fix the birth date in `data/Employees.txt` (for example 26/03/1978), r
 
 ## 5.6 Validate
 
-Run `sql/05_tests/01_validation.sql` and compare with the "Expected" column.
+Write the checks of `sql/05_tests/01_validation.sql` and compare with the "Initial load" column.
 
 ## Optional
 

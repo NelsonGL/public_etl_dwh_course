@@ -85,7 +85,7 @@ Note: dropping three files fires three runs. With Overwrite, the last run gives 
 2. Drop `data/incremental/Sales_2022.csv` in the OneLake folder on your PC.
 3. Watch the **Monitor** hub: `pl_End_to_End` starts by itself, then `pl_Load_All`.
 4. Refresh the Power BI report: 2022 appears.
-5. Drop 2023 and 2024, then run `sql/05_tests/01_validation.sql`: the "AfterIncremental" column.
+5. Drop 2023 and 2024, then run your validation queries: the "After Step 8" column.
 
 ## Class discussion
 

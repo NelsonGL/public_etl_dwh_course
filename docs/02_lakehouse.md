@@ -39,7 +39,7 @@ Check that the columns are split correctly (16 columns in `sales`) and that the 
 ## 2.4 Create the schemas in the Warehouse
 
 1. Open `wh_course` → **New SQL query**.
-2. Paste and run `sql/00_setup/00_schemas_and_admin.sql`.
+2. Write `sql/00_setup/00_schemas_and_admin.sql` (the TODO in the file says what it must create) and run it.
 3. Refresh the explorer: schemas `audit`, `bronze`, `gold`, `silver`; tables `audit.Rejects_Technical` and `audit.LoadLog`.
 
 ## Class discussion
