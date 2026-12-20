@@ -26,7 +26,7 @@ Run your validation queries (`sql/05_tests/01_validation.sql`) and compare with 
 
 ## 8.4 What happened
 
-- Bronze and Silver are full reloads (`TRUNCATE` + `INSERT`), so they simply contain all the years.
+- Bronze and Silver are full reloads (`TRUNCATE` + `INSERT` in SQL, **Replace** in the dataflow), so they simply contain all the years.
 - The dimensions are **not** truncated: SCD1 inserts the 12 new customers and updates nothing else. The existing surrogate keys do not change, so reports and bookmarks stay valid.
 - The fact is rebuilt from Silver with the current keys.
 - New countries (IE, ES, IT) are not in `Geography.txt`: the `LEFT JOIN` keeps the customers with `CountryName = 'Unknown'`.

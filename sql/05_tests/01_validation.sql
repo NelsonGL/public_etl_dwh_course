@@ -10,7 +10,8 @@
    silver.Employees / Customers / Sales    16 / 627 / 3756   16 / 639 / 5106
    gold.DimEmployee / DimCustomer (+ -1)   17 / 628       17 / 640
    gold.FactSales                          3756           5106
-   Technical rejects                       4              4
+   audit.Rejects_Technical                 1              1
+   audit.Rejects_Dataflow                  3              3
    Functional rejects                      130            216
    Fact rows with an Unknown employee      130            216
    Fact rows with another Unknown key      0              0

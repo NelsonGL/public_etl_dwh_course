@@ -40,7 +40,7 @@ Check that the columns are split correctly (16 columns in `sales`) and that the 
 
 1. Open `wh_course` → **New SQL query**.
 2. Write `sql/00_setup/00_schemas_and_admin.sql` (the TODO in the file says what it must create) and run it.
-3. Refresh the explorer: schemas `audit`, `bronze`, `gold`, `silver`; tables `audit.Rejects_Technical` and `audit.LoadLog`.
+3. Refresh the explorer: schemas `audit`, `bronze`, `gold`, `silver`; tables `audit.Rejects_Technical`, `audit.Rejects_Dataflow` and `audit.LoadLog`.
 
 ## Class discussion
 

@@ -11,7 +11,11 @@
         RejectDateTime, ProcedureName, SourceTable, SourceKey,
         RejectColumn, RejectValue, RejectDescription
 
-   3. Create  audit.LoadLog  (one row per procedure run):
+   3. Create  audit.Rejects_Dataflow  (rows rejected by the Dataflow
+      df_Silver, Step 4):
+        RejectDateTime, SourceTable, SourceKey, RejectDescription
+
+   4. Create  audit.LoadLog  (one row per procedure run):
         LogDateTime, ProcedureName, Status, RowsAffected, Message
 
    Remember the Fabric Warehouse rules (README): VARCHAR, DATETIME2(6).

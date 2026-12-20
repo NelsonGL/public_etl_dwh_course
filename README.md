@@ -3,7 +3,7 @@
 Course project of the **Data Warehousing & ETL** course (Data Science Tech Institute).
 You build a small data warehouse end to end: CSV files → Lakehouse (landing) → **Bronze** (staging) → **Silver** (cleaned, typed) → **Gold** (star schema) → Power BI.
 In the SSIS edition these layers were called STA, ODS and DWH: Bronze = STA, Silver = ODS, Gold = DWH.
-It is the same project as the SSIS edition of the course; each SSIS component is replaced by its T-SQL equivalent in a Fabric Warehouse, and the SSIS Control Flow by a Data Pipeline.
+It is the same project as the SSIS edition of the course. The logic is first written by hand in T-SQL (Bronze, Silver Employees, Gold), then the same Silver rules are built visually with a Dataflow Gen2 (Silver Customers and Sales), the modern equivalent of the SSIS Data Flow. A Data Pipeline replaces the SSIS Control Flow.
 
 ## Architecture
 
@@ -14,6 +14,8 @@ data/*.csv ──upload──▶ Lakehouse lh_landing (Files → Delta tables)
                       Warehouse wh_course
               ┌──────────────┬──────────────┬───────────────────┐
               │ bronze       │ silver       │ gold              │
+              │ T-SQL        │ T-SQL +      │ T-SQL             │
+              │              │ Dataflow Gen2│                   │
               │ raw copy,    │ typed,       │ star schema,      │
               │ all VARCHAR  │ cleaned,     │ surrogate keys,   │
               │              │ enriched     │ unknown member -1 │
@@ -36,7 +38,7 @@ Star schema: `FactSales` (one row per order) with `DimDate` (order date and ship
 | `data/` | Source files in UTF-8, `incremental/` for Step 8, `original/` raw files, [DATA_DICTIONARY.md](data/DATA_DICTIONARY.md) |
 | `sql/00_setup` | Schemas `bronze`, `silver`, `gold`, `audit` and the admin tables |
 | `sql/01_bronze` | Bronze tables (raw copy) and load procedures |
-| `sql/02_silver` | Silver tables and procedures (conversion, rejects, lookup, dedup) |
+| `sql/02_silver` | Silver tables and the Employees procedure (Customers and Sales are built with the Dataflow `df_Silver`) |
 | `sql/03_gold` | Gold: star schema, dimensions (SCD1), functional rejects, fact |
 | `sql/04_orchestration` | `audit.usp_Load_All`: the whole load in one call |
 | `sql/05_tests` | Validation queries with the expected results |
@@ -57,7 +59,7 @@ Star schema: `FactSales` (one row per order) with `DimDate` (order date and ship
 | 1 | [Set up Fabric](docs/01_setup_fabric.md) | — | Install Visual Studio + SSIS |
 | 2 | [Load the files into the Lakehouse](docs/02_lakehouse.md) | `00_setup` | Flat File connections |
 | 3 | [Bronze layer](docs/03_bronze.md) | `01_bronze` | Staging Area Employees / Geography / Sales |
-| 4 | [Silver layer](docs/04_silver.md) | `02_silver` | ODS Area, technical rejects |
+| 4 | [Silver layer](docs/04_silver.md) | `02_silver` + Dataflow `df_Silver` | ODS Area, technical rejects |
 | 5 | [Gold layer](docs/05_gold.md) | `03_gold` | Dimensions, SCD, -1 key, FactSales |
 | 6 | [Pipeline](docs/06_pipeline.md) | `04_orchestration` | Control Flow / master package |
 | 7 | [Power BI](docs/07_powerbi.md) | — | Report on the Gold layer |

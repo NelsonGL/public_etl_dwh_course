@@ -7,23 +7,26 @@
 ## 6.1 Create the pipeline
 
 1. Workspace → **+ New item** → **Data pipeline** → name `pl_Load_All`.
-2. **Activities** → **Stored procedure**. For each activity: **Settings** → Warehouse `wh_course` → choose the procedure.
+2. Two kinds of activities:
+   - **Stored procedure**: **Settings** → Warehouse `wh_course` → choose the procedure.
+   - **Dataflow**: **Settings** → choose `df_Silver`. The activity refreshes the dataflow and waits for the end.
 
 ## 6.2 Activities and dependencies
 
 Connect the activities with the green **On success** arrow:
 
 ```
-bronze.usp_Load_Employees ┐
-bronze.usp_Load_Geography ├──▶ silver.usp_Load_Employees ┐
-bronze.usp_Load_Sales     ┘    silver.usp_Load_Customers ├──▶ gold.usp_Load_DimDate     ┐
-                            silver.usp_Load_Sales     ┘    gold.usp_Load_DimEmployee ├──▶ gold.usp_Load_FunctionalRejects ──▶ gold.usp_Load_FactSales
-                                                        gold.usp_Load_DimCustomer ┘
+bronze.usp_Load_Employees ┐                                   gold.usp_Load_DimDate     ┐
+bronze.usp_Load_Geography ├─▶ silver.usp_Load_Employees ┐     gold.usp_Load_DimEmployee ├─▶ gold.usp_Load_FunctionalRejects ─▶ gold.usp_Load_FactSales
+bronze.usp_Load_Sales     ┘   Dataflow df_Silver        ┴──▶  gold.usp_Load_DimCustomer ┘
 ```
 
 - The 3 Bronze activities run in parallel (no arrow between them).
-- Each Silver activity starts when **all three** Bronze activities have succeeded: draw an arrow from each Bronze activity to each Silver activity, or group them in containers.
-- Simpler version, fine for the course: one straight chain of 11 activities.
+- `silver.usp_Load_Employees` and the Dataflow `df_Silver` start when **all three** Bronze activities have succeeded, and run in parallel.
+- The Gold activities start when both Silver activities have succeeded.
+- Simpler version, fine for the course: one straight chain of 10 activities.
+
+The pipeline now mixes code (stored procedures) and low-code (dataflow): this is how most Fabric projects look.
 
 ## 6.3 Run and monitor
 
@@ -40,6 +43,8 @@ bronze.usp_Load_Sales     ┘    silver.usp_Load_Customers ├──▶ gold.usp
 Add a **Stored procedure** activity linked with the red **On failure** arrow from `gold.usp_Load_FactSales`, calling `audit.usp_Log` with the parameters `@ProcedureName = 'pl_Load_All'`, `@Status = 'Failed'`.
 
 ## Plan B: one procedure
+
+The procedure cannot refresh a dataflow. It runs every SQL step and, for Silver Customers and Sales, calls their T-SQL version if you wrote it (advanced track, Step 4); otherwise it logs `Skipped` and Gold uses the result of the last `df_Silver` refresh.
 
 ```sql
 EXEC audit.usp_Load_All;
